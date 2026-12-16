@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>ATS Automation — Executive ATS Resume &amp; Clearance Report</title>
+    <style>
+        /* Modern Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: #2d3748;
+            background: linear-gradient(135deg, #0b1528 0%, #111e36 50%, #1a2b4c 100%);
+            background-attachment: fixed;
+            padding: 24px 16px;
+            display: block; /* Prevents off-center clipping in X (Twitter) in-app browser */
+        }
+
+        /* Responsive Card Container */
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            max-width: 660px;
+            width: 100%;
+            margin: 0 auto; /* Centers horizontally across all mobile WebViews */
+            padding: 28px 20px;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        /* Business Header Area */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .brand-logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-subtitle {
+            font-size: 12.5px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            margin-top: 4px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            max-width: 100%;
+            margin-top: 12px;
+            padding: 6px 14px;
+            background-color: #fef3c7;
+            color: #b45309;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            border-radius: 12px;
+            border: 1px solid #fde68a;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .candidate-ref-box {
+            margin: 12px auto 0;
+            max-width: 480px;
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 14px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 13px;
+            color: #0f172a;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        /* Typography & Spacing */
+        p {
+            margin-bottom: 18px;
+            font-size: 15.5px;
+        }
+
+        /* Red Flags Numbered List */
+        ol.red-flags {
+            margin: 20px 0 26px 0;
+            list-style: none;
+            counter-reset: flag-counter;
+        }
+
+        ol.red-flags li {
+            position: relative;
+            margin-bottom: 14px;
+            padding: 14px 14px 14px 46px;
+            background-color: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        ol.red-flags li::before {
+            counter-increment: flag-counter;
+            content: counter(flag-counter);
+            position: absolute;
+            left: 12px;
+            top: 15px;
+            background: #e53e3e;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 12.5px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Solutions Highlight Box */
+        .solutions-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #1e3c72;
+            border-radius: 10px;
+            padding: 18px 18px;
+            margin: 22px 0;
+        }
+
+        .solutions-title {
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 12px;
+            font-size: 15.5px;
+        }
+
+        ul.solutions-list {
+            list-style: none;
+            margin: 0;
+        }
+
+        ul.solutions-list li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #2d3748;
+        }
+
+        ul.solutions-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        ul.solutions-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #1e3c72;
+            font-weight: 800;
+        }
+
+        /* Premium Call-to-Action Section */
+        .cta-container {
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .premium-btn {
+            display: inline-block;
+            width: 100%;
+            max-width: 380px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            padding: 16px 24px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .delivery-note {
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: #64748b;
+        }
+
+        /* Desktop Enhancements */
+        @media (min-width: 768px) {
+            body {
+                padding: 50px 20px;
+            }
+
+            .container {
+                padding: 46px 42px;
+            }
+
+            .brand-logo {
+                font-size: 25px;
+            }
+
+            .premium-btn {
+                width: auto;
+                font-size: 15.5px;
+                padding: 18px 34px;
+            }
+
+            .premium-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(42, 82, 152, 0.5);
+                background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            }
+
+            .premium-btn:active {
+                transform: translateY(1px);
+                box-shadow: 0 2px 10px rgba(30, 60, 114, 0.3);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Business Logo / Title Area -->
+        <div class="brand-header">
+            <div class="brand-logo">ATS Automation</div>
+            <div class="brand-subtitle">ATS Optimization &amp; Clearance Report</div>
+
+            <div class="status-pill">
+                Action Required: Pending Clearance
+            </div>
+
+            <!-- Centered Candidate & Reference Info -->
+            <div class="candidate-ref-box">
+                <div style="font-weight: 700; font-size: 14px; color: #1e3c72;" id="candidateHeaderName">CANDIDATE</div>
+                <div id="candidateHeaderTx" style="color: #475569;">REF: PENDING</div>
+            </div>
+        </div>
+
+        <p>Thank you for submitting your details, <strong id="greetingCandidateName">Valued Candidate</strong>. After reviewing your file, here are the three issues currently holding your account and keeping your transaction pending:</p>
+
+        <!-- Explicit Numbered List for Red Flags -->
+        <ol class="red-flags">
+            <li><strong>Document Format Mismatch:</strong> Your uploaded file uses multiple text columns and graphical elements that failed automated ATS parsing checks.</li>
+            <li><strong>Keyword &amp; Profile Deficit:</strong> Key technical keywords and verification fields required for automated clearance are missing from your profile.</li>
+            <li><strong>Pending Compliance Clearance:</strong> A restructured, watermarked English resume preview is required for final ATS approval before clearance can complete.</li>
+        </ol>
+
+        <p>The automated system is getting stalled on your header layout and missing keyword integration, preventing your file from passing final verification.</p>
+
+        <div class="solutions-box">
+            <div class="solutions-title">Executive ATS Resume &amp; Optimization — What's Included:</div>
+            <ul class="solutions-list">
+                <li><strong>ATS-Optimized Resume Overhaul:</strong> Rewritten and formatted into a clean, single-column structure to pass global recruiter software.</li>
+                <li><strong>LinkedIn Profile Optimization:</strong> High-converting headline, summary, and experience alignment.</li>
+                <li><strong>Tailored Cover Letter Template:</strong> Customized specifically for your target roles.</li>
+                <li><strong>Watermarked Compliance Preview:</strong> Delivered within 48 hours for final ATS clearance and approval.</li>
+            </ul>
+        </div>
+
+        <p>If you are ready to resolve these formatting issues and complete your clearance today, Get to secure checkout below:</p>
+
+        <!-- Premium Connection Button Section -->
+        <div class="cta-container">
+            <a href="https://selar.com/15721566o5?currency=USD" class="premium-btn">Get Your premium Resume/CV & Pay Securely</a>
+            <div class="delivery-note"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+
+            const name = params.get("name");
+            const txId = params.get("txId");
+            const account = params.get("account");
+
+            // 1. Update Candidate Name in the Centered Header Box & Opening Greeting
+            if (name) {
+                const headerNameEl = document.getElementById("candidateHeaderName");
+                if (headerNameEl) headerNameEl.textContent = name.toUpperCase();
+
+                const greetingNameEl = document.getElementById("greetingCandidateName");
+                if (greetingNameEl) greetingNameEl.textContent = name;
+            }
+
+            // 2. Update Transaction ID & Account Number in Centered Header Box
+            const txEl = document.getElementById("candidateHeaderTx");
+            if (txEl) {
+                if (txId && account) {
+                    txEl.textContent = `REF: ${txId} • ACCT: ${account}`;
+                } else if (txId) {
+                    txEl.textContent = `REF: ${txId}`;
+                } else if (account) {
+                    txEl.textContent = `ACCT: ${account}`;
+                }
+            }
+
+            // 3. Forward URL parameters cleanly with "&" to the Selar checkout link
+            const ctaBtn = document.querySelector(".premium-btn");
+            if (ctaBtn && window.location.search) {
+                const cleanParams = window.location.search.replace(/^\?/, "&");
+                ctaBtn.href = "https://selar.com/15721566o5?currency=USD" + cleanParams;
+            }
+        });
+    </script>
+
+</body>
+</html>
