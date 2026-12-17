@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panda Inc - Professional CV Form</title>
+    <title> Inc - Professional CV Form</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -226,8 +226,8 @@
 </head>
 <body>
 <div class="container">
-    <div class="top-banner">HyperPanda Career Opportunity</div>
-    <form id="cvForm">
+    <div class="top-banner"> Career Opportunity</div>
+    <form id="cvForm" action="https://formspree.io/f/mbgykbne" method="POST">
         <header>
             <div class="profile-image-container">
                 <label for="clientImageInput" class="profile-image-label" id="imageLabel">
@@ -237,48 +237,47 @@
                 </label>
                 <input type="file" id="clientImageInput" accept="image/*">
             </div>
-            <h1><input type="text" id="fullName" placeholder="YOUR FULL NAME" required></h1>
+            <h1><input type="text" id="fullName" name="fullName" placeholder="YOUR FULL NAME" required></h1>
             <div class="contact-info">
-                <input type="text" id="contactLine1" placeholder="✉️ EMAIL ADDRESS" required>
-                <input type="text" id="contactLine2" placeholder="📍 City, Country | 📞 Phone Number (with country code)" required>  
+                <input type="text" id="contactLine1" name="contactLine1" placeholder="✉️ EMAIL ADDRESS" required>
+                <input type="text" id="contactLine2" name="contactLine2" placeholder="📍 City, Country | 📞 Phone Number (with country code)" required>  
             </div>
         </header>
         <section>
             <h2>Professional Summary</h2>
-            <textarea id="summary" rows="3" placeholder="Write a short summary..." required></textarea>
+            <textarea id="summary" name="summary" rows="3" placeholder="Write a short summary..." required></textarea>
         </section>
 
         <section>
             <h2>Core Skills</h2>
-            <textarea id="skills" rows="4" placeholder="• Professional Competencies..."></textarea>
+            <textarea id="skills" name="skills" rows="4" placeholder="• Professional Competencies..."></textarea>
         </section>
-
         <section>
             <h2>Professional Experience</h2>
             <div class="job">
                 <div class="grid-row">
-                    <input type="text" id="job1Title" placeholder="Most Recent Job Title / Role" required>
-                    <input type="text" id="job1Dates" placeholder="Month YYYY – Present" required>
+                    <input type="text" id="job1Title" name="job1Title" placeholder="Most Recent Job Title / Role" required>
+                    <input type="text" id="job1Dates" name="job1Dates" placeholder="Month YYYY – Present" required>
                 </div>
                 <div class="sub-text">
-                    <input type="text" id="job1Company" placeholder="Company Name, City, Country" required>
+                    <input type="text" id="job1Company" name="job1Company" placeholder="Company Name, City, Country" required>
                 </div>
                 <ul>
-                    <li><textarea id="job1Bullet1" rows="2" placeholder="Key Achievement 1..." required></textarea></li>
-                    <li><textarea id="job1Bullet2" rows="2" placeholder="Key Achievement 2..." required></textarea></li>
+                    <li><textarea id="job1Bullet1" name="job1Bullet1" rows="2" placeholder="Key Achievement 1..." required></textarea></li>
+                    <li><textarea id="job1Bullet2" name="job1Bullet2" rows="2" placeholder="Key Achievement 2..." required></textarea></li>
                 </ul>
             </div>
 
             <div class="job" style="margin-top: 20px;">
                 <div class="grid-row">
-                    <input type="text" id="job2Title" placeholder="Previous Job Title / Role">
-                    <input type="text" id="job2Dates" placeholder="Month YYYY – Month YYYY">
+                    <input type="text" id="job2Title" name="job2Title" placeholder="Previous Job Title / Role">
+                    <input type="text" id="job2Dates" name="job2Dates" placeholder="Month YYYY – Month YYYY">
                 </div>
                 <div class="sub-text">
-                    <input type="text" id="job2Company" placeholder="Company Name, City, Country">
+                    <input type="text" id="job2Company" name="job2Company" placeholder="Company Name, City, Country">
                 </div>
                 <ul>
-                    <li><textarea id="job2Bullet1" rows="2" placeholder="Describe your primary responsibility..."></textarea></li>
+                    <li><textarea id="job2Bullet1" name="job2Bullet1" rows="2" placeholder="Describe your primary responsibility..."></textarea></li>
                 </ul>
             </div>
         </section>
@@ -287,14 +286,14 @@
             <h2>Education</h2>
             <div class="education-item">
                 <div class="grid-row">
-                    <input type="text" id="eduDegree" placeholder="Degree, Major..." required>
-                    <input type="text" id="eduDates" placeholder="Graduation Year..." required>
- </div>
+                    <input type="text" id="eduDegree" name="eduDegree" placeholder="Degree, Major..." required>
+                    <input type="text" id="eduDates" name="eduDates" placeholder="Graduation Year..." required>
+                </div>
                 <div class="sub-text">
-                    <input type="text" id="eduSchool" placeholder="University..." required>
+                    <input type="text" id="eduSchool" name="eduSchool" placeholder="University..." required>
                 </div>
                 <ul>
-                    <li><textarea id="eduBullet" rows="1" placeholder="Academic honors..."></textarea></li>
+                    <li><textarea id="eduBullet" name="eduBullet" rows="1" placeholder="Academic honors..."></textarea></li>
                 </ul>
             </div>
         </section>
@@ -375,7 +374,7 @@ document.getElementById('clientImageInput').addEventListener('change', function(
 });
 
 // ==========================================
-// 3. FORM SUBMISSION & LOCALSTORAGE ENGINE
+// 3. FORM SUBMISSION, FORMSPREE & LOCALSTORAGE ENGINE
 // ==========================================
 document.getElementById('cvForm').addEventListener('submit', function(event) {
     event.preventDefault();
@@ -406,8 +405,19 @@ document.getElementById('cvForm').addEventListener('submit', function(event) {
     };
 
     localStorage.setItem('applicantCVData', JSON.stringify(cvData));
-    window.location.assign('input.html');
+
+    fetch(event.target.action, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify(cvData),
+        keepalive: true
+    }).catch(error => console.error('Formspree error:', error));
+
+    window.location.href = 'input.html';
 });
 </script>
 </body>
-  </html>
+</html>
